@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import os
 
@@ -11,11 +10,14 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("DEBUG", "True") == "True"
 
+default_hosts = "127.0.0.1,localhost,.onrender.com"
+render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+if render_hostname:
+    default_hosts = f"{default_hosts},{render_hostname}"
+
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get(
-        "ALLOWED_HOSTS", "127.0.0.1,localhost"
-    ).split(",")
+    for host in os.environ.get("ALLOWED_HOSTS", default_hosts).split(",")
     if host.strip()
 ]
 
