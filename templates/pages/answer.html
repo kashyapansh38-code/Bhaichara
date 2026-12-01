@@ -1,0 +1,33 @@
+
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}A Little Note{% endblock %}
+
+{% block content %}
+
+<section class="content-card">
+
+
+    <div class="big-icon">🌹</div>
+
+    <h1>{{ result.heading }}</h1>
+
+    <img
+        class="answer-image"
+        src="{% static result.image %}"
+        alt="A beautiful memory"
+    >
+
+    <p class="answer-message">
+        {{ result.message }}
+    </p>
+
+
+    <a href="{% url 'pages:home' %}" class="main-btn">
+        Chalo Bhot Chill Marliya So Jao Ab !
+    </a>
+
+</section>
+
+{% endblock %}

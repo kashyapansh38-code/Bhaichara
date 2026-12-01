@@ -1,0 +1,41 @@
+
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Little Moments ♡{% endblock %}
+
+{% block content %}
+
+<section class="content-card wide-card">
+    <div class="eyebrow">✧ OUR LITTLE MOMENTS ✧</div>
+
+    <h1>Little <em>Moments</em></h1>
+
+    <p>Some little moments become our biggest happiness. ♡</p>
+
+    <div class="memory-grid">
+
+        <div class="memory-card">
+            <img src="{% static 'images/moment1.jpg' %}" alt="Moment 1">
+            <p>Some Chilli Paneer for QT 🌷</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="{% static 'images/moment2.jpg' %}" alt="Moment 2">
+            <p>And Some MOMO 💗</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="{% static 'images/moment3.jpg' %}" alt="Moment 3">
+            <p>golgappas are just as CHATPATE as you are 🌹</p>
+        </div>
+
+    </div>
+
+    <a href="{% url 'pages:home' %}" class="main-btn">
+        ← Back to Home
+    </a>
+
+</section>
+
+{% endblock %}

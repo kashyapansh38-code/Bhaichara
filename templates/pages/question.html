@@ -1,0 +1,53 @@
+
+{% extends 'pages/base.html' %}
+
+{% block title %}One Little Question{% endblock %}
+
+{% block content %}
+
+<section class="content-card question-card">
+
+    <div class="eyebrow">✧ ✧</div>
+
+    <div class="big-icon">💌</div>
+
+    <h1>One Little <em>Question</em></h1>
+
+    <h2 class="question-text">
+       Apko mtlb ese 200Rs ka note pasand hai ya 500Rs ka
+        ya fir 2000Rs ka vo pink wala?
+    </h2>
+
+    <p>Choose your answer! ♡</p>
+
+    
+<div class="content-card">
+
+    <div class="big-icon">🌹 ✨ 🦋</div>
+
+
+    <div class="question-options">
+
+        <a href="{% url 'pages:answer' 'yes' %}" class="main-btn">
+            200 💗
+        </a>
+
+        <a href="{% url 'pages:answer' 'maybe' %}" class="main-btn">
+            500 🌷
+        </a>
+
+        <a href="{% url 'pages:answer' 'always' %}" class="main-btn">
+           2000 🦋
+        </a>
+
+    </div>
+
+</div>
+
+    <a href="{% url 'pages:home' %}" class="back-btn">
+        ← Back to Home
+    </a>
+
+</section>
+
+{% endblock %}

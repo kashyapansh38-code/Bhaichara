@@ -1,0 +1,77 @@
+
+{% extends 'pages/base.html' %}
+
+{% block title %}Our Growing Garden{% endblock %}
+
+{% block content %}
+
+<section class="content-card garden-card">
+
+    <div class="eyebrow">✧ A LITTLE MAGIC ✧</div>
+
+    <h1>Our Growing <em>Garden</em></h1>
+
+    <p>
+        Beautiful things take time to grow.
+    </p>
+
+    <div class="garden-scene" id="gardenScene">
+
+        <div class="moon"></div>
+
+        <div class="tree">
+
+            <div class="trunk"></div>
+
+            <div class="branch left"></div>
+            <div class="branch right"></div>
+            <div class="branch middle"></div>
+
+            <div class="leaves">
+
+                <span style="--x:8%;--y:40%;--delay:0s">♥</span>
+                <span style="--x:25%;--y:20%;--delay:.3s">♥</span>
+                <span style="--x:45%;--y:5%;--delay:.6s">♥</span>
+                <span style="--x:65%;--y:17%;--delay:.9s">♥</span>
+                <span style="--x:85%;--y:35%;--delay:1.2s">♥</span>
+                <span style="--x:15%;--y:60%;--delay:1.5s">♥</span>
+                <span style="--x:75%;--y:55%;--delay:1.8s">♥</span>
+                <span style="--x:48%;--y:38%;--delay:2.1s">♥</span>
+                <span style="--x:35%;--y:52%;--delay:2.4s">♥</span>
+                <span style="--x:92%;--y:58%;--delay:2.7s">♥</span>
+
+            </div>
+
+            <div class="tree-flowers">
+                🌹 🌸 🌷
+            </div>
+
+        </div>
+
+        <div class="ground"></div>
+
+        <div class="ground-flowers">
+            🌷 🌹 ⚘ 🌸 🌷 🌹
+        </div>
+
+        <div class="garden-caption">
+            A garden that blooms with beautiful memories.
+        </div>
+
+    </div>
+
+    <button class="main-btn" id="growButton" type="button">
+        🌱 Grow My Tree
+    </button>
+
+    <p id="growMessage" class="small-note">
+        Tap the button to watch the magic.
+    </p>
+
+    <a href="{% url 'pages:home' %}" class="back-btn">
+        ← Back to Home
+    </a>
+
+</section>
+
+{% endblock %}

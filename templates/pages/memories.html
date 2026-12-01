@@ -1,0 +1,133 @@
+
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Our Beautiful Memories ♡{% endblock %}
+
+{% block content %}
+
+<section class="content-card wide-card memories-page">
+
+
+    <div class="big-icon">🌹 ✨ 🦋</div>
+
+
+
+
+    <h2 class="gallery-heading">Ye kuchh Phool tere liye ✨</h2>
+
+    
+<div class="memory-grid">
+
+    <!-- CARD 1 -->
+    <div class="memory-card">
+        <img src="{% static 'images/memory1.jpg' %}" alt="Memory 1">
+        <p>Ye le Phool 🌷</p>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="memory-card">
+        <img src="{% static 'images/memory2.jpg' %}" alt="Memory 2">
+        <p>Ye le ek or Phool 💗</p>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="memory-card">
+        <img src="{% static 'images/memory3.jpg' %}" alt="Memory 3">
+        <p>Or ye laal wala 🌸</p>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="memory-card">
+        <img src="{% static 'images/memory4.jpg' %}" alt="Memory 4">
+        <p>Ye itne sare Phool🦋</p>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="memory-card">
+        <img src="{% static 'images/memory5.jpg' %}" alt="Memory 5">
+        <p>Ye lo mere ghar ka bhi Phool rakho 🌹</p>
+    </div>
+
+    
+<!-- CARD 6: SPECIAL CAMERA CARD -->
+<div class="memory-card camera-card">
+
+    <div class="camera-start" id="cameraStart">
+        <div class="camera-icon">✨✨✨</div>
+        <button type="button" class="camera-btn" id="openCamera">
+            Tap This for Banger Phool 🌸
+        </button>
+        <p>Ye sabse mast Phool💗</p>
+    </div>
+
+    <div class="camera-screen" id="cameraScreen" hidden>
+        <video id="liveCamera" autoplay muted playsinline></video>
+
+        <button type="button" class="camera-close" id="closeCamera">
+            Close Camera ✕
+        </button>
+    </div>
+
+</div>
+
+
+</div>
+
+
+        <div class="big-icon">🌷 🌹 🌸</div>
+    </div>
+
+    <a href="{% url 'pages:home' %}" class="main-btn">
+        ← Back to Home
+    </a>
+
+</section>
+
+<script>
+const openCamera = document.getElementById("openCamera");
+const closeCamera = document.getElementById("closeCamera");
+const cameraStart = document.getElementById("cameraStart");
+const cameraScreen = document.getElementById("cameraScreen");
+const liveCamera = document.getElementById("liveCamera");
+
+let cameraStream = null;
+
+openCamera.addEventListener("click", async function () {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Camera ke liye HTTPS ya localhost par website open karo.");
+        return;
+    }
+
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user" },
+            audio: false
+        });
+
+        liveCamera.srcObject = cameraStream;
+
+        cameraStart.hidden = true;
+        cameraScreen.hidden = false;
+
+        await liveCamera.play();
+
+    } catch (error) {
+        alert("Camera permission allow karo, phir dobara try karo.");
+    }
+});
+
+closeCamera.addEventListener("click", function () {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    liveCamera.srcObject = null;
+    cameraScreen.hidden = true;
+    cameraStart.hidden = false;
+});
+</script>
+
+
+{% endblock %}

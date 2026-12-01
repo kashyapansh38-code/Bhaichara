@@ -1,0 +1,73 @@
+
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Hey Beautiful ♡{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+
+    <div class="top-stars">✦　♡　✦</div>
+
+    <div class="eyebrow">P R O J E C T　B H A I C H A R A　💗</div>
+
+    <h1>Hey Chatpati Aurat<span>♡</span></h1>
+
+    <p class="hero-description">
+        Back with an another Banger 💌
+    </p>
+
+    <div class="hero-image-card">
+        <img src="{% static 'images/bestie.jpg' %}" alt="Bestie Photo">
+        
+        <div class="image-caption">♡</div>
+    </div>
+
+    <h2 class="button-heading">Tap These Buttons ✨</h2>
+
+    <p class="button-subtitle">
+        What would you like to explore today?
+    </p>
+
+</section>
+
+
+<section class="home-buttons">
+
+    <a href="{% url 'pages:surprise' %}" class="home-action">
+        <span>🎁</span>
+        <strong>See this at Night</strong>
+        <span class="arrow">→</span>
+    </a>
+
+
+    <a href="{% url 'pages:moments' %}" class="home-action">
+        <span>🌷</span>
+        <strong>Chijji</strong>
+        <span class="arrow">→</span>
+    </a>
+
+
+    <a href="{% url 'pages:memories' %}" class="home-action">
+        <span>📸</span>
+        <strong>kuchh Flowers firse</strong>
+        <span class="arrow">→</span>
+    </a>
+
+
+    <a href="{% url 'pages:question' %}" class="home-action">
+        <span>💌</span>
+        <strong>Question</strong>
+        <span class="arrow">→</span>
+    </a>
+
+</section>
+
+
+<div class="home-footer-message">
+    A project made for an chole ting fangirl ! ♡
+    <div class="footer-flowers">🌹 🌷 🌸</div>
+</div>
+
+{% endblock %}
